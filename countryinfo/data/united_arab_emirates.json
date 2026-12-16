@@ -156,7 +156,7 @@
   "region": "Asia",
   "subregion": "Western Asia",
   "timezones": [
-    "UTC+04"
+    "UTC+04:00"
   ],
   "tld": [
     ".ae"
