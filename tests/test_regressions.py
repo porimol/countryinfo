@@ -66,3 +66,21 @@ def test_scotland_findable():
 
 def test_wales_findable():
     assert CountryInfo("Wales").name() == "Wales"
+
+
+# --- currencies() returned codes that ISO 4217 has withdrawn ---
+
+@pytest.mark.parametrize("country, expected", [
+    ("Belarus", ["BYN"]),
+    ("Croatia", ["EUR"]),
+    ("Cuba", ["CUP"]),
+    ("Mauritania", ["MRU"]),
+    ("Sao Tome and Principe", ["STN"]),
+    ("Sierra Leone", ["SLE"]),
+    ("United States", ["USD", "USN"]),
+    ("Venezuela", ["VES", "VED"]),
+    ("Western Sahara", ["MAD", "DZD"]),
+    ("Zambia", ["ZMW"]),
+])
+def test_currencies_are_active_iso_4217_codes(country, expected):
+    assert CountryInfo(country).currencies() == expected
