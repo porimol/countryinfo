@@ -12,9 +12,7 @@
   "callingCodes": [
     "379"
   ],
-  "capital": [
-    "Vatican City"
-  ],
+  "capital": "Vatican City",
   "capital_latlng": [
     41.904755,
     12.454628
