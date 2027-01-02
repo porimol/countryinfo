@@ -66,3 +66,33 @@ def test_scotland_findable():
 
 def test_wales_findable():
     assert CountryInfo("Wales").name() == "Wales"
+
+
+# --- model() failed for countries with null lists, a fractional area, or several capitals ---
+
+def test_model_works_for_every_country(countries):
+    pytest.importorskip("pydantic")
+    for country in countries:
+        assert country.model().name == country.name()
+
+
+@pytest.mark.parametrize(
+    "name, field, expected",
+    [
+        ("Netherlands", "timezones", []),
+        ("Antarctica", "capital_latlng", []),
+        ("Monaco", "area", 2.02),
+        ("Singapore", "area", 710),
+        ("Vatican City State", "capital", "Vatican City"),
+        (
+            "Bonaire, Sint Eustatius and Saba",
+            "capital_latlng",
+            [[12.144444, -68.265556], [17.483333, -62.983333], [17.626111, -63.249167]],
+        ),
+    ],
+)
+def test_model_values(name, field, expected):
+    pytest.importorskip("pydantic")
+    value = getattr(CountryInfo(name).model(), field)
+    assert value == expected
+    assert type(value) is type(expected)
